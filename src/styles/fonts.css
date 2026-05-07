@@ -1,0 +1,5 @@
+:root {
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-body: system-ui, -apple-system, sans-serif;
+}

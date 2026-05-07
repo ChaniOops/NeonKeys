@@ -1,0 +1,121 @@
+.piano-scroll {
+  width: 100%;
+  max-width: min(900px, 100%);
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: rgba(0, 240, 255, 0.35) transparent;
+}
+
+.piano-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.piano-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.35);
+  border-radius: 999px;
+}
+
+.piano {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Ensure playable key width on phones — scroll horizontally when needed */
+  width: min(900px, max(100%, 32rem));
+  margin: 0 auto;
+}
+
+.piano__whites {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 4px;
+  height: 220px;
+}
+
+.piano-key {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  padding: 8px 4px;
+  transition: box-shadow 80ms ease, background 80ms ease, transform 80ms ease;
+}
+
+.piano-key--white {
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.05), rgba(0, 240, 255, 0.15));
+  border: 1px solid rgba(0, 240, 255, 0.25);
+}
+
+.piano-key--white.piano-key--lit {
+  background: var(--neon-cyan);
+  color: var(--bg-deep);
+  box-shadow: var(--glow-cyan);
+  transform: translateY(2px);
+}
+
+.piano__blacks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  display: grid;
+  grid-template-columns: repeat(28, 1fr);
+  pointer-events: none;
+}
+
+.piano-key--black {
+  grid-column: span 2;
+  background: linear-gradient(180deg, rgba(255, 43, 214, 0.2), rgba(255, 43, 214, 0.05));
+  border: 1px solid rgba(255, 43, 214, 0.4);
+  border-radius: var(--radius-sm);
+  margin: 0 -10px;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.piano-key--black.piano-key--lit {
+  background: var(--neon-magenta);
+  color: var(--bg-deep);
+  box-shadow: var(--glow-magenta);
+}
+
+.piano-key__spacer { grid-column: span 2; }
+.piano-key__note { font-size: 10px; opacity: 0.6; }
+.piano-key__char { font-weight: 700; }
+
+@media (max-width: 767px) {
+  .piano__whites {
+    height: 168px;
+    gap: 2px;
+  }
+
+  .piano__blacks {
+    height: 108px;
+  }
+
+  .piano-key {
+    font-size: 10px;
+    padding: 6px 2px;
+  }
+}
+
+@media (max-width: 767px) and (orientation: landscape) {
+  .piano__whites {
+    height: 120px;
+  }
+
+  .piano__blacks {
+    height: 78px;
+  }
+
+  .piano-key__note {
+    display: none;
+  }
+}
